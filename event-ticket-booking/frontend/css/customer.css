@@ -1,0 +1,38 @@
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.hero{border-radius:12px;overflow:hidden;color:#fff;margin-bottom:16px;background:var(--navy)}
+.hero nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 28px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:1.15rem}.links{display:flex;align-items:center;gap:28px}
+.avatar{background:#fff;color:var(--navy);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.hero-body{padding:40px 36px 56px;background:url(../img/concert.svg) center/cover}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:0 0 8px}.hero p{margin:0 0 22px;font-size:1.1rem}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:28px}.details p{display:flex;gap:12px;line-height:1.5}
+.poster{min-height:160px;border-radius:8px;background:url(../img/concert.svg) center/cover}
+.legend{display:flex;gap:14px;font-size:.88rem}.row-head .legend{margin-right:auto;margin-left:40px}
+.seat-area{display:grid;grid-template-columns:1fr 180px;gap:18px}
+.seat-map{border:1px solid var(--line);border-radius:10px;padding:10px 16px;overflow-x:auto}
+.seat-row{display:grid;grid-template-columns:40px repeat(5,minmax(40px,52px));gap:14px;align-items:center;margin:12px 0;font-weight:700}
+.seat{height:44px;border:0;border-radius:7px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+.seat.booked{background:var(--red);cursor:not-allowed}.seat.selected{background:var(--grey)}
+.selection{background:#efeefb;border-radius:10px;padding:16px;line-height:1.8}.selection h3{margin:0 0 6px}
+@media(max-width:600px){.details,.seat-area{grid-template-columns:1fr}.row-head .legend{margin-left:0}.hero-body{padding:28px 20px}.seat-row{grid-template-columns:20px repeat(5,minmax(36px,1fr));gap:8px}}
+
+/* Layout tuned to the design mock-up */
+.wrap{max-width:700px;padding:12px}
+.hero nav{padding:13px 28px}
+.hero-body{padding:34px 36px 34px;background:linear-gradient(90deg,#0f0a30b3,#0f0a3000 75%),url(../img/hero.jpg) center/cover}
+.hero h1{font-size:clamp(2rem,7vw,3rem)}
+.poster{background-image:url(../img/poster.jpg)}
+.card{padding:18px 26px;margin-bottom:12px}
+.details{gap:30px}.details p{margin:10px 0}
+.seat-row{margin:8px 0}.seat{height:40px}
+@media(max-width:600px){.card{padding:16px}.hero-body{padding:28px 20px}}
+
+/* Wide desktop layout */
+.wrap{max-width:1200px;padding:14px 20px}
+.hero-body{min-height:320px;padding:52px 48px;background-position:center,center 65%}
+.details{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}
+.poster{min-height:0;aspect-ratio:2/1}
+.seat-area{grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.seat-row{grid-template-columns:40px repeat(5,minmax(0,1fr));gap:18px;margin:12px 0}
+.seat{height:50px}
+@media(max-width:600px){.wrap{padding:12px}.details,.seat-area{grid-template-columns:minmax(0,1fr)}.hero-body{min-height:0;padding:28px 20px}.seat-row{grid-template-columns:20px repeat(5,minmax(0,1fr));gap:8px}}

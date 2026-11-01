@@ -1,0 +1,30 @@
+services:
+  node1:
+    build: ./backend
+    environment:
+      NODE_ID: "1"
+      PEERS: "http://node2:8000,http://node3:8000"
+    ports: ["8001:8000"]
+    volumes: ["data1:/srv/data"]
+  node2:
+    build: ./backend
+    environment:
+      NODE_ID: "2"
+      PEERS: "http://node1:8000,http://node3:8000"
+    ports: ["8002:8000"]
+    volumes: ["data2:/srv/data"]
+  node3:
+    build: ./backend
+    environment:
+      NODE_ID: "3"
+      PEERS: "http://node1:8000,http://node2:8000"
+    ports: ["8003:8000"]
+    volumes: ["data3:/srv/data"]
+  frontend:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: ["./frontend:/usr/share/nginx/html:ro"]
+volumes:
+  data1:
+  data2:
+  data3:

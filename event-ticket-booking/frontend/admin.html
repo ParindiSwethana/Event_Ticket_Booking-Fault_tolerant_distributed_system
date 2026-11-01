@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Ticket Admin</title>
+<link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><svg class="ic xl"><use href="#i-ticket"/></svg><strong>Event Ticket<br>Admin</strong></div>
+  <nav id="menu">
+    <a href="#dashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</a>
+    <a href="#events"><svg class="ic"><use href="#i-cal"/></svg>Manage Events</a>
+    <a href="#bookings"><svg class="ic"><use href="#i-list"/></svg>View Bookings</a>
+    <a href="#nodes"><svg class="ic"><use href="#i-server"/></svg>Node Monitor</a>
+    <a href="#logs"><svg class="ic"><use href="#i-doc"/></svg>Distributed Logs</a>
+    <a href="#faults"><svg class="ic"><use href="#i-gear"/></svg>Fault Testing</a>
+    <hr><a href="index.html"><svg class="ic"><use href="#i-out"/></svg>Logout</a>
+  </nav>
+</aside>
+<div class="main">
+  <header><h1 id="title">Admin Dashboard</h1><span>Welcome, Admin <svg class="ic"><use href="#i-user"/></svg></span></header>
+  <div class="content">
+    <p class="mode" id="mode"></p>
+    <p id="msg" role="status"></p>
+
+    <div class="stats" data-view="dashboard" id="stats"></div>
+
+    <section class="card" data-view="dashboard nodes">
+      <div class="row-head"><h2>Distributed Nodes Status</h2><span class="badge" id="health"></span></div>
+      <div class="nodes" id="nodes"></div>
+      <p class="hint">Click a node to choose the target of the control actions.</p>
+    </section>
+
+    <section class="card" data-view="nodes">
+      <h2>Node Details</h2>
+      <div class="scroll"><table><thead><tr><th>Node</th><th>Role</th><th>Term</th><th>Commit index</th><th>Clock skew (ms)</th><th>Network group</th></tr></thead><tbody id="detail-rows"></tbody></table></div>
+    </section>
+
+    <div class="split" data-view="dashboard faults">
+      <section class="card">
+        <h2>Logical Clock Monitoring</h2>
+        <div class="scroll"><table class="grid"><thead><tr><th>Node</th><th>Lamport Clock</th></tr></thead><tbody id="clock-rows"></tbody></table></div>
+      </section>
+      <section class="card actions">
+        <h2>Control Actions</h2>
+        <button class="act stop" data-fault="stop"><svg class="ic"><use href="#i-stop"/></svg><span>Stop Node</span></button>
+        <button class="act restart" data-fault="restart"><svg class="ic"><use href="#i-refresh"/></svg><span>Restart Node</span></button>
+        <button class="act skew" data-fault="skew"><svg class="ic"><use href="#i-clock"/></svg><span>Simulate Clock Skew</span></button>
+        <button class="act part" data-fault="partition"><svg class="ic"><use href="#i-net"/></svg><span>Simulate Network Partition</span></button>
+        <button class="act restart" data-fault="heal">Heal Network / Reset Faults</button>
+      </section>
+    </div>
+
+    <section class="card" data-view="faults">
+      <h2>More Fault Tests</h2>
+      <div class="form">
+        <label>Clock skew (ms)<input id="skew-ms" type="number" value="5000"></label>
+        <label>Message delay (ms)<input id="delay-ms" type="number" min="0" value="500"></label>
+        <label>Drop rate (%)<input id="drop-pct" type="number" min="0" max="100" value="30"></label>
+        <button class="btn" data-fault="delay">Delay messages</button>
+        <button class="btn" data-fault="drop">Drop messages</button>
+        <button class="btn" id="conflict">Send 2 conflicting bookings</button>
+      </div>
+    </section>
+
+    <section class="card" data-view="events">
+      <h2>Manage Events</h2>
+      <form class="form" id="event-form">
+        <label>Name<input name="name" required></label><label>Date and time<input name="date" type="datetime-local" required></label>
+        <label>Venue<input name="venue" required></label><button class="btn">Add event</button>
+      </form>
+      <div class="scroll"><table><thead><tr><th>Name</th><th>Date</th><th>Venue</th></tr></thead><tbody id="event-rows"></tbody></table></div>
+    </section>
+
+    <section class="card" data-view="bookings">
+      <h2>All Bookings (most recent)</h2>
+      <div class="scroll"><table><thead><tr><th>Booking ID</th><th>User</th><th>Seat</th><th>Status</th><th></th></tr></thead><tbody id="booking-rows"></tbody></table></div>
+    </section>
+
+    <section class="card" data-view="dashboard logs">
+      <div class="row-head"><h2>Recent Distributed Logs</h2><a class="link" href="#logs">View All Logs →</a></div>
+      <div class="scroll"><table><thead><tr><th>Time</th><th>Node</th><th>Event</th><th>Timestamp</th></tr></thead><tbody id="log-rows"></tbody></table></div>
+    </section>
+  </div>
+</div>
+<script src="js/config.js"></script><script src="js/icons.js"></script><script src="js/mock.js"></script><script src="js/api.js"></script><script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root{--primary:#4f2fd0;--navy:#1d1b45;--text:#14123a;--bg:#f3f2fc;--line:#e3e1f3;--green:#1fae63;--red:#e8374a;--grey:#a9a7c0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}h2{margin:0 0 14px;font-size:1.2rem}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 18px #3b2a8a14;margin-bottom:16px;min-width:0}
+.btn{display:inline-block;border:0;border-radius:9px;background:var(--primary);color:#fff;font:600 1rem inherit;font-family:inherit;padding:13px 26px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.block{width:100%;margin-top:14px}
+.link{background:none;border:0;color:var(--primary);font:600 .9rem inherit;cursor:pointer}
+.row-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.row-head h2{margin:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#efeefb}
+.badge{display:inline-block;padding:5px 14px;border-radius:7px;font-weight:600;font-size:.85rem;background:#d5f5e3;color:#107a43}
+.badge.bad{background:#fde2e5;color:#b51f31}.badge.wait{background:#fff0d6;color:#9a5b00}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.green{background:var(--green)}.red{background:var(--red)}.grey{background:var(--grey)}.blue{background:#2f6bf0}.purple{background:#7b3fe4}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.ic.lg{width:34px;height:34px}.ic.xl{width:52px;height:52px;color:#7566f5}.accent{color:var(--primary)}
+.mode{font-size:.8rem;color:#6c6a8c;margin:0 0 8px}#msg{min-height:1.2em;font-weight:600;margin:8px 0}#msg.err{color:var(--red)}#msg.ok{color:#107a43}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}

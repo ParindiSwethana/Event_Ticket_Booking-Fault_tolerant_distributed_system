@@ -7,8 +7,5 @@ class NodeRole(str, Enum):
     CANDIDATE = "CANDIDATE"
     LEADER = "LEADER"
 
-if __name__ == "__main__":
-    print(NodeRole.FOLLOWER.value)
-    print(NodeRole.CANDIDATE.value)
-    print(NodeRole.LEADER.value)    
+  
 

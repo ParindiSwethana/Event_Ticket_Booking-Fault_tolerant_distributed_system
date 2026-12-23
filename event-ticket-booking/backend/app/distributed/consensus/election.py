@@ -21,3 +21,5 @@ class RaftElectionManager:
         self.role = NodeRole.FOLLOWER
         self.leader_id = None
         self.votes_received = set()
+
+       

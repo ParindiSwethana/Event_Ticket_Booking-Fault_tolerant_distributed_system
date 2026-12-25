@@ -51,3 +51,51 @@ class RaftElectionManager:
     def is_leader(self) -> bool:
         with self._lock:
             return self.role == NodeRole.LEADER
+
+    def record_heartbeat(self, leader_id: str, term: int) -> bool:
+        with self._lock:
+            if term < self.current_term:
+                return False
+            if term > self.current_term or self.role != NodeRole.FOLLOWER:
+                self.current_term = term
+                self.role = NodeRole.FOLLOWER
+                self.voted_for = None
+            self.leader_id = leader_id
+            self.last_heartbeat_at = time.monotonic()
+            self.election_timeout = self._random_timeout()
+            return True
+
+    def check_election_timeout(self) -> bool:
+        """Returns True if election timeout elapsed and this node started a new election."""
+        with self._lock:
+            if self.role == NodeRole.LEADER:
+                return False
+            if (time.monotonic() - self.last_heartbeat_at) >= self.election_timeout:
+                self._start_election_locked()
+                return True
+            return False
+
+    def start_election(self) -> dict:
+        with self._lock:
+            return self._start_election_locked()
+
+    def _start_election_locked(self) -> dict:
+        self.current_term += 1
+        self.role = NodeRole.CANDIDATE
+        self.voted_for = self.node_id
+        self.leader_id = None
+        self.votes_received = {self.node_id}
+        self.last_heartbeat_at = time.monotonic()
+        self.election_timeout = self._random_timeout()
+
+        # Single-node cluster wins immediately
+        if len(self.votes_received) >= self.quorum_size:
+            self.role = NodeRole.LEADER
+            self.leader_id = self.node_id
+
+        return {
+            "term": self.current_term,
+            "candidate_id": self.node_id,
+            "last_log_index": self.raft_log.last_index,
+            "last_log_term": self.raft_log.last_term,
+        }    

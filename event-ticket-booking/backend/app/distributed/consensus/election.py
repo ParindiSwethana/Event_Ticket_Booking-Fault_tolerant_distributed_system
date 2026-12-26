@@ -98,4 +98,33 @@ class RaftElectionManager:
             "candidate_id": self.node_id,
             "last_log_index": self.raft_log.last_index,
             "last_log_term": self.raft_log.last_term,
-        }    
+        }  
+
+    def handle_vote_request(
+        self,
+        term: int,
+        candidate_id: str,
+        last_log_index: int,
+        last_log_term: int,
+    ) -> dict:
+        with self._lock:
+            if term < self.current_term:
+                return {"term": self.current_term, "vote_granted": False}
+
+            if term > self.current_term:
+                self.current_term = term
+                self.role = NodeRole.FOLLOWER
+                self.voted_for = None
+                self.leader_id = None
+
+            log_ok = (last_log_term > self.raft_log.last_term) or (
+                last_log_term == self.raft_log.last_term
+                and last_log_index >= self.raft_log.last_index
+            )
+
+            if (self.voted_for is None or self.voted_for == candidate_id) and log_ok:
+                self.voted_for = candidate_id
+                self.last_heartbeat_at = time.monotonic()
+                return {"term": self.current_term, "vote_granted": True}
+
+            return {"term": self.current_term, "vote_granted": False}    

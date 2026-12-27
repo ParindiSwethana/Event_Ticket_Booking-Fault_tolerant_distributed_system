@@ -128,3 +128,36 @@ class RaftElectionManager:
                 return {"term": self.current_term, "vote_granted": True}
 
             return {"term": self.current_term, "vote_granted": False}    
+
+    def register_vote_response(self, voter_id: str, term: int, vote_granted: bool) -> bool:
+        """Records a RequestVote reply; returns True if this node just became LEADER."""
+        with self._lock:
+            if term > self.current_term:
+                self.current_term = term
+                self.role = NodeRole.FOLLOWER
+                self.voted_for = None
+                self.leader_id = None
+                return False
+
+            if self.role != NodeRole.CANDIDATE or term != self.current_term:
+                return False
+
+            if vote_granted:
+                self.votes_received.add(voter_id)
+                if len(self.votes_received) >= self.quorum_size:
+                    self.role = NodeRole.LEADER
+                    self.leader_id = self.node_id
+                    return True
+            return False
+
+    def get_state(self) -> Dict[str, object]:
+        with self._lock:
+            return {
+                "node_id": self.node_id,
+                "role": self.role.value,
+                "term": self.current_term,
+                "leader_id": self.leader_id,
+                "voted_for": self.voted_for,
+                "commit_index": self.raft_log.commit_index,
+                "last_log_index": self.raft_log.last_index,
+            }  

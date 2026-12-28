@@ -56,10 +56,11 @@ class RaftElectionManager:
         with self._lock:
             if term < self.current_term:
                 return False
-            if term > self.current_term or self.role != NodeRole.FOLLOWER:
+            if term > self.current_term:
                 self.current_term = term
-                self.role = NodeRole.FOLLOWER
                 self.voted_for = None
+                self.role = NodeRole.FOLLOWER
+
             self.leader_id = leader_id
             self.last_heartbeat_at = time.monotonic()
             self.election_timeout = self._random_timeout()

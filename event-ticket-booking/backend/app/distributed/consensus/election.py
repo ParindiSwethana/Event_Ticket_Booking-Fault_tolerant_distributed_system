@@ -59,7 +59,9 @@ class RaftElectionManager:
             if term > self.current_term:
                 self.current_term = term
                 self.voted_for = None
-                self.role = NodeRole.FOLLOWER
+                
+                
+            self.role = NodeRole.FOLLOWER
 
             self.leader_id = leader_id
             self.last_heartbeat_at = time.monotonic()
